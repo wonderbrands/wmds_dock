@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_dock_storage" model="ir.actions.act_window">
+        <field name="name">Docks</field>
+        <field name="res_model">dock.storage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_dock_log" model="ir.actions.act_window">
+        <field name="name">Dock Logs</field>
+        <field name="res_model">dock.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="dock_menu"
+        name="Dock"
+        parent="wmds.wmds_menu"
+        sequence="80"/>
+
+    <menuitem
+        id="dock_storage_location_menu"
+        name="Storage Locations"
+        parent="dock_menu"
+        action="action_dock_storage"
+        sequence="10"/>
+
+    <menuitem
+        id="dock_log_submenu"
+        name="Logs"
+        parent="dock_menu"
+        action="action_dock_log"
+        sequence="20"/>
+
+    <record id="view_dock_storage_list" model="ir.ui.view">
+        <field name="name">dock.storage.list</field>
+        <field name="model">dock.storage</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'blocked'" decoration-success="state == 'available'">
+                <field name="name"/>
+                <field name="state" widget="badge" decoration-danger="state == 'blocked'" decoration-success="state == 'available'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dock_storage_form" model="ir.ui.view">
+        <field name="name">dock.storage.form</field>
+        <field name="model">dock.storage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nombre de DOCK"/>
+                        </h1>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="qr_image" widget="image" class="oe_avatar"/>
+                            <field name="qr_code_structure" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Paquetes en DOCK (Pedidos)">
+                            <field name="ei" readonly="1">
+                                <list>
+                                    <field name="display_name_custom"/>
+                                    <field name="so_id"/>
+                                    <field name="on_dock"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Productos en DOCK (Fulfillment)">
+                            <field name="moves" readonly="1">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="picking_id"/>
+                                    <field name="quantity"/>
+                                    <field name="on_dock"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_move_form_wmds_dock" model="ir.ui.view">
+        <field name="name">stock.move.form.wmds.dock</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="wmds.view_move_form_wmds"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='wmds_status']/group[2]" position="inside">
+                <field name="on_dock" readonly="1"/>
+                <field name="dock_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_tree_wmds_dock" model="ir.ui.view">
+        <field name="name">stock.move.list.wmds.dock</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="wmds.view_move_tree_wmds"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='wmds_state']" position="after">
+                <field name="on_dock" optional="show"/>
+                <field name="dock_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

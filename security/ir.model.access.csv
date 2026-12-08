@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dock_storage_manager,dock.storage.manager,model_dock_storage,wmds.group_wmds_manager,1,1,1,1
+access_dock_log_manager,dock.log.manager,model_dock_log,wmds.group_wmds_manager,1,0,0,0
